@@ -8,3 +8,5 @@ MixMaster-Local.bat
 root
 configured
 *.log
+__pycache__/
+*.pyc
