@@ -3,3 +3,6 @@
 *.py  text eol=lf
 *.ps1 text eol=crlf
 *.bat text eol=crlf
+
+# Copia do upstream: preservar os bytes exatamente como estao
+upstream/** -text

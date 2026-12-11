@@ -4,8 +4,9 @@ Servidor MixMaster completo e reproduzivel: um comando num Ubuntu 22.04 (VM ou W
 instala dependencias, MySQL 5.7, bancos, servidor (Login, GameManager e Zone) e cria a conta
 de jogo. Inclui tambem o gerador do `.bat` do launcher para o Windows.
 
-Baseado em [mathmpr/mixmaster-server](https://github.com/mathmpr/mixmaster-server)
-(o servidor e baixado de la, em um commit fixado) com as correcoes descritas abaixo.
+Baseado em [mathmpr/mixmaster-server](https://github.com/mathmpr/mixmaster-server).
+Uma copia sem alteracoes (commit `09e0535`) esta em [`upstream/`](upstream/); as correcoes
+descritas abaixo sao aplicadas na instalacao, sem mexer nessa copia.
 
 ## Uso rapido
 
@@ -50,9 +51,12 @@ Apos reiniciar o WSL/PC: `wsl -d Ubuntu-22.04 --cd ~ -- ./start.sh`.
 
 ## Launcher / cliente
 
-O repositorio **nao** inclui o cliente do jogo (varios GB, arquivos de terceiros). Voce
-precisa do `MixMaster.exe` na versao do servidor (**3.40000**). O instalador do upstream
-indica um cliente no Google Drive; verifique-o com um antivirus antes de abrir.
+O cliente do jogo **nao** esta neste repositorio. Baixe o launcher/cliente aqui:
+
+**<https://drive.google.com/file/d/1Nn5gq11tA4nyxKXPFtuz5JE0mLs3T8tl/view>**
+
+Ele traz o `MixMaster.exe` na versao do servidor (**3.40000**). E um arquivo de terceiros:
+verifique-o com um antivirus antes de abrir.
 
 `make-launcher.ps1` cria `MixMaster-Local.bat` na pasta do cliente com a linha:
 
@@ -90,13 +94,14 @@ resolver, Chines Simplificado. Isso so afeta esse programa.
 | `apt install` das bibliotecas de 32 bits roda sem `apt update` e falha em silencio | `setup.sh` faz `update` depois de `dpkg --add-architecture i386` e instala tudo com erros visiveis |
 | MySQL baixado sem verificacao | `lib/download_mysql.sh` confere o SHA-256 |
 | Senha digitada a mao | `MIXMASTER_PASSWORD`, sem prompt |
-| Servidor mudava de versao a cada execucao | commit do upstream fixado em `setup.sh` |
+| Servidor podia mudar de versao a cada execucao | copia do upstream fixada em `upstream/` |
 
 O `setup.sh` **nao** desativa o firewall nem habilita SSH (o upstream fazia).
 
 ## Estrutura
 
 ```
+upstream/                copia sem alteracoes de mathmpr/mixmaster-server @ 09e0535
 setup.sh                 instalacao completa (Ubuntu 22.04)
 start.sh / stop.sh       copiados para o diretorio de instalacao
 lib/patch_init.py        correcao do init.py
@@ -105,6 +110,14 @@ windows/setup-wsl.ps1    cria a distro WSL e roda o setup
 windows/wsl-bootstrap.sh cria o usuario e ativa o systemd na distro
 windows/make-launcher.ps1 gera o MixMaster-Local.bat
 ```
+
+## Licenca e origem
+
+O conteudo de `upstream/` pertence ao autor original
+([mathmpr/mixmaster-server](https://github.com/mathmpr/mixmaster-server)), que **nao declara
+licenca**; os binarios do servidor e do jogo tem outros autores. Por isso este repositorio
+deve ficar **privado**; nao o torne publico sem a permissao dos autores. Os scripts de
+`setup.sh`, `start.sh`, `stop.sh`, `lib/` e `windows/` sao desta configuracao.
 
 ## Requisitos
 

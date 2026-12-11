@@ -1,12 +1,12 @@
-# Cliente do jogo e arquivos baixados nao entram no repositorio
-client/
-*.tar.gz
-*.zip
-*.rar
-*.7z
-MixMaster-Local.bat
-root
-configured
-*.log
+# Cliente do jogo e arquivos baixados nao entram no repositorio (apenas na raiz;
+# a copia do upstream em upstream/ e versionada como esta)
+/client/
+/*.tar.gz
+/*.zip
+/*.rar
+/*.7z
+/MixMaster-Local.bat
+/root
+/configured
 __pycache__/
 *.pyc

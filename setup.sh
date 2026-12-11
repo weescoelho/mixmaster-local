@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # MixMaster - servidor local completo (Ubuntu 22.04: VM ou WSL2)
 #
-# Reproduz todas as etapas manuais: dependencias (inclusive 32 bits), download do
-# servidor (commit fixado), MySQL 5.7 (checksum verificado), bancos, rede, cypher,
+# Reproduz todas as etapas manuais: dependencias (inclusive 32 bits), servidor
+# (copia do upstream em upstream/), MySQL 5.7 (checksum verificado), bancos, rede, cypher,
 # conta de jogo e inicializacao. Pode ser executado mais de uma vez.
 #
 # Variaveis opcionais:
@@ -61,20 +61,15 @@ $SUDO apt-get install -y \
   libc6:i386 libncurses5:i386 libstdc++6:i386 lib32z1 zlib1g:i386
 
 # --- 2. Servidor (commit fixado do repositorio upstream) ---------------------
-step "Baixando o servidor (${UPSTREAM_REPO} @ ${UPSTREAM_COMMIT:0:7})"
+step "Copiando o servidor (${UPSTREAM_REPO} @ ${UPSTREAM_COMMIT:0:7}, incluido em upstream/)"
 mkdir -p "$INSTALL_DIR"
 if [[ -d "$INSTALL_DIR/server/python" ]]; then
   echo "Ja existe $INSTALL_DIR/server; mantendo."
 else
-  tmp="$(mktemp -d)"
-  curl -fL --retry 3 --retry-delay 5 -o "$tmp/upstream.zip" \
-    "https://codeload.github.com/${UPSTREAM_REPO}/zip/${UPSTREAM_COMMIT}"
-  unzip -q "$tmp/upstream.zip" -d "$tmp"
-  src="$tmp/mixmaster-server-${UPSTREAM_COMMIT}"
-  [[ -d "$src/server" ]] || die "Estrutura inesperada no zip do upstream."
-  cp -a "$src/server" "$INSTALL_DIR/server"
-  cp -a "$src/manage.sh" "$INSTALL_DIR/manage.sh"
-  rm -rf "$tmp"
+  [[ -d "$SCRIPT_DIR/upstream/server" && -f "$SCRIPT_DIR/upstream/manage.sh" ]] \
+    || die "Pasta upstream/ ausente ou incompleta no repositorio."
+  cp -a "$SCRIPT_DIR/upstream/server" "$INSTALL_DIR/server"
+  cp -a "$SCRIPT_DIR/upstream/manage.sh" "$INSTALL_DIR/manage.sh"
 fi
 
 # --- 3. Correcoes sobre o upstream -----------------------------------------
